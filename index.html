@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Atividades - UniFECAF</title>
+    <style>
+        :root {
+            --primary-blue: #002D62; /* Azul Institucional UniFECAF */
+            --accent-green: #00C853; /* Verde Institucional UniFECAF */
+            --bg-color: #f4f6f8;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .form-container {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); /* Sombra suave profissional */
+            width: 100%;
+            max-width: 480px;
+            border-top: 6px solid var(--accent-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centraliza logo e títulos */
+        }
+
+        .header {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Estilo do Logo */
+        .header img.logo {
+            max-width: 80px; /* Tamanho controlado */
+            height: auto;
+            margin-bottom: 15px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header h1 {
+            color: var(--primary-blue);
+            font-size: 22px;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Formulário alinhado à esquerda */
+        form {
+            width: 100%;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 14px;
+        }
+
+        /* Inputs modernos */
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe1e5;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
+            appearance: none; /* Remove estilo padrão do navegador em selects */
+        }
+
+        /* Efeito de Foco */
+        input:focus, select:focus {
+            border-color: var(--primary-blue);
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 45, 98, 0.1);
+        }
+
+        /* Customização do Select (Setinha) */
+        select {
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23002D62%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px top 50%;
+            background-size: 10px auto;
+        }
+
+        /* Radio Group Styling */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .radio-option:hover {
+            background-color: #f0f7ff;
+            border-color: #cce0ff;
+        }
+
+        .radio-option input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-blue);
+        }
+
+        /* Botão de Envio */
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #001a3d;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Feedback Messages */
+        #status-message {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            padding: 10px;
+            border-radius: 6px;
+            display: none;
+        }
+        .success { 
+            background-color: #e8f5e9; 
+            color: #2e7d32; 
+            border: 1px solid #c8e6c9;
+        }
+        .error { 
+            background-color: #ffebee; 
+            color: #c62828; 
+            border: 1px solid #ffcdd2;
+        }
+
+        /* Responsivo para Mobile */
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 25px;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <img src="logo.png" alt="Logo UniFECAF" class="logo">
+        
+        <h1>Registro de Atividade Docente</h1>
+        <p>Preenchimento obrigatório para cômputo de horas.</p>
+    </div>
+
+    <form id="docenteForm">
+        
+        <div class="form-group">
+            <label for="professor">Nome do Professor</label>
+            <input type="text" id="professor" name="professor" placeholder="Digite seu nome completo" required>
+        </div>
+
+        <div class="form-group">
+            <label>Atividade realizada</label>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="atividade" value="Aula prática EAD" required> Aula prática EAD</label>
+                <label class="radio-option"><input type="radio" name="atividade" value="Aula presencial semi"> Aula presencial semi</label>
+                <label class="radio-option"><input type="radio" name="atividade" value="Live EAD"> Live EAD</label>
+                <label class="radio-option"><input type="radio" name="atividade" value="Live semipresencial"> Live semipresencial</label>
+                <label class="radio-option"><input type="radio" name="atividade" value="Outros"> Outros</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="curso">Para qual curso essa atividade foi realizada?</label>
+            <select id="curso" name="curso" required>
+                <option value="" disabled selected>Selecione uma opção...</option>
+                <option value="Biomedicina">Biomedicina</option>
+                <option value="Farmácia">Farmácia</option>
+                <option value="Estética e Cosmética">Estética e Cosmética</option>
+                <option value="Nutrição">Nutrição</option>
+                <option value="Radiologia">Radiologia</option>
+                <option value="Terapia Ocupacional">Terapia Ocupacional</option>
+                <option value="Fisioterapia">Fisioterapia</option>
+                <option value="Educação Física">Educação Física</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="dataAtividade">Data de realização da atividade?</label>
+            <input type="date" id="dataAtividade" name="dataAtividade" required>
+        </div>
+
+        <div class="form-group">
+            <label for="horas">Número de horas atribuídas?</label>
+            <input type="number" id="horas" name="horas" placeholder="0.0" min="0" step="0.5" required>
+        </div>
+
+        <button type="submit" id="btnSubmit">ENVIAR REGISTRO</button>
+        
+        <div id="status-message"></div>
+    </form>
+</div>
+
+<script>
+    // ==========================================
+    // CONFIGURAÇÃO
+    // ==========================================
+    
+    // 👇 COLE SUA URL DO APPS SCRIPT AQUI DENTRO DAS ASPAS 👇
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyoSdRJIfPSRMJTbHf7a0WHWwk_rM33p_34AnWhIsftk2YBAPtSiUBJ9DfdHvE6ayVA/exec'; 
+    
+    // ==========================================
+
+    const form = document.forms['docenteForm'];
+    const btnSubmit = document.getElementById('btnSubmit');
+    const statusMsg = document.getElementById('status-message');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        // Validação básica extra (opcional)
+        if (!scriptURL || scriptURL.includes('SUA_URL')) {
+            alert('Erro de Configuração: Você precisa adicionar a URL do Apps Script no código.');
+            return;
+        }
+
+        // UX: Bloqueia botão e mostra carregamento
+        btnSubmit.disabled = true;
+        btnSubmit.innerText = 'ENVIANDO DADOS...';
+        statusMsg.style.display = 'none';
+
+        // Captura os dados
+        const formData = new FormData(form);
+
+        // Envia para o Google Sheets
+        fetch(scriptURL, { method: 'POST', body: formData})
+            .then(response => {
+                // Sucesso
+                statusMsg.innerText = "✅ Registro enviado com sucesso!";
+                statusMsg.className = "success"; // Aplica estilo verde
+                statusMsg.style.display = "block";
+                
+                form.reset(); // Limpa o formulário para novo envio
+                
+                // Restaura o botão após 2 segundos
+                setTimeout(() => {
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerText = 'ENVIAR REGISTRO';
+                    // statusMsg.style.display = 'none'; // Opcional: esconder mensagem
+                }, 2000);
+            })
+            .catch(error => {
+                // Erro
+                console.error('Erro!', error.message);
+                statusMsg.innerText = "❌ Erro ao conectar. Verifique sua internet.";
+                statusMsg.className = "error"; // Aplica estilo vermelho
+                statusMsg.style.display = "block";
+                
+                btnSubmit.disabled = false;
+                btnSubmit.innerText = 'TENTAR NOVAMENTE';
+            });
+    });
+</script>
+
+</body>
+</html>
